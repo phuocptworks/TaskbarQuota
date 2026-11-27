@@ -35,8 +35,9 @@ internal static class TaskbarWidgetPlacement
         if (manualActivityX != int.MinValue && OccupyDifferentGaps(
                 quotaX, quotaWidth, manualActivityX, minimumActivityWidth, gaps))
         {
+            var activityGap = gaps[ContainingGap(manualActivityX, minimumActivityWidth, gaps)];
             var activity = PlaceAdaptive(manualActivityX, minimumActivityWidth, minimumActivityWidth,
-                maximumActivityWidth, anchorRight: false, gaps);
+                maximumActivityWidth, anchorRight: false, [activityGap]);
             if (activity is { } detached)
                 return new(quotaX, detached.X, detached.Width, quotaWidth + detached.Width);
         }

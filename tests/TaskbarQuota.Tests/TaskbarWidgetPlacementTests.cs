@@ -7,6 +7,19 @@ public sealed class TaskbarWidgetPlacementTests
     private static readonly IReadOnlyList<(int start, int end)> Gaps =
         new[] { (0, 1000) };
 
+    [Fact]
+    public void PlaceActivityBesideQuota_DetachedActivityExpandsOnlyWithinItsSelectedGap()
+    {
+        Assert.Equal(120, Controls.AgentActivitySummary.MinimumLogicalWidth);
+        Assert.Equal(400, Controls.AgentActivitySummary.DesiredLogicalWidth);
+
+        var result = TaskbarWidgetPlacement.PlaceActivityBesideQuota(
+            quotaX: 650, quotaWidth: 300, manualActivityX: 380, scale: 1,
+            TaskbarWidgetOrder.QuotaFirst, [(0, 500), (550, 1550)]);
+
+        Assert.Equal(new AdaptiveWidgetPairPlacement(650, 100, 400, 700), result);
+    }
+
     [Theory]
     [InlineData(427, true, true)]   // 300 + 8 + 120
     [InlineData(500, true, true)]   // Activity fits, but the compact tile gives it more room.
